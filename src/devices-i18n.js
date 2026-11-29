@@ -13,6 +13,7 @@ WD.addStrings({
   'dev.st.action': 'Aktion nötig', 'dev.st.error': 'Fehler', 'dev.st.playing': 'spielt', 'dev.st.standby': 'Standby',
 
   // Editor labels are registered here too so translation coverage can be validated.
+  "ed.d.other": "Sonstiges",
   "ed.d.title": "Titel",
   "ed.d.home": "Hausverbrauch (Leistung)",
   "ed.d.price": "Strompreis Bezug (Sensor, pro kWh)",
