@@ -53,6 +53,9 @@ const { WD } = context;
 test('localizes editor storage steps and numbered storage fields', () => {
   WD.setLocale({ language: 'vi-VN' });
   assert.equal(WD.editorText('Batteriespeicher'), 'Bộ lưu trữ chính');
+  assert.equal(WD.editorText('Batterie'), 'Bộ lưu trữ chính');
+  assert.equal(WD.editorText('Speicher'), 'Bộ lưu trữ 2–3');
+  assert.equal(WD.editorText('Speicher 4/5'), 'Bộ lưu trữ 4/5');
   assert.equal(WD.editorText('Weitere Speicher'), 'Các bộ lưu trữ bổ sung');
   assert.equal(WD.editorText('Noch mehr Speicher'), 'Các bộ lưu trữ bổ sung 4 và 5');
   assert.equal(WD.editorText('Name von Speicher 3'), 'Tên bộ lưu trữ 3');
