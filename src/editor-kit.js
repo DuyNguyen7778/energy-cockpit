@@ -25,6 +25,9 @@
       }
       set hass(h) {
         this._hass = h;
+        const oldLang = WD.state.lang;
+        WD.setLocale(h, { language: 'auto' });
+        if (oldLang !== WD.state.lang && this._root) { this._wiz = null; this._form = null; this._render(); return; }
         if (this._wiz) this._wiz.setHass(h);
         if (this._form) this._form.hass = h;
       }
@@ -39,7 +42,7 @@
         root.innerHTML = '';
         const bar = document.createElement('div');
         bar.style.cssText = 'display:flex;gap:6px;margin-bottom:10px';
-        [['wiz', 'Assistent'], ['form', 'Alle Felder']].forEach(([k, t]) => {
+        [['wiz', WD.editorText('Assistent')], ['form', WD.editorText('Alle Felder')]].forEach(([k, t]) => {
           const b = document.createElement('button');
           b.type = 'button';
           b.textContent = t;
@@ -60,11 +63,11 @@
         if (def.extra) def.extra(root, { config: () => this._c, hass: () => this._hass, emit: (c) => { this._emit(c); this._render(); } });
         const holder = document.createElement('div');
         root.appendChild(holder);
-        holder.textContent = 'Formular wird geladen …';
+        holder.textContent = WD.editorText('Formular wird geladen …');
         WD.ensureForm().then((ok) => {
           holder.textContent = '';
-          if (!ok) { holder.textContent = 'Das Formular konnte nicht geladen werden. Bitte den Assistenten oder den YAML-Editor verwenden.'; return; }
-          const f = def.form(this._c), names = (sc) => sc.map((x) => x.name).join();
+          if (!ok) { holder.textContent = WD.editorText('Das Formular konnte nicht geladen werden. Bitte den Assistenten oder den YAML-Editor verwenden.'); return; }
+          const f = WD.localizeEditorForm(def.form(this._c)), names = (sc) => sc.map((x) => x.name).join();
           const form = document.createElement('ha-form');
           form.schema = f.schema;
           form.computeLabel = f.computeLabel;
@@ -76,7 +79,7 @@
             ev.stopPropagation();
             this._emit(f.fromData ? f.fromData(ev.detail.value) : ev.detail.value);
             if (f.toData) form.data = f.toData(this._c);
-            if (f.dynamic) { const sc = def.form(this._c).schema; if (names(sc) !== names(form.schema)) form.schema = sc; }
+            if (f.dynamic) { const sc = WD.localizeEditor(def.form(this._c).schema); if (names(sc) !== names(form.schema)) form.schema = sc; }
           });
           this._form = form;
           holder.appendChild(form);
