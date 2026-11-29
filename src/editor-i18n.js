@@ -934,6 +934,8 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
 });
   Object.assign(EN, {"Batterie":"Main battery","Speicher":"Additional storage 2–3","Speicher 4/5":"Storage 4/5"});
   Object.assign(VI, {"Batterie":"Bộ lưu trữ chính","Speicher":"Bộ lưu trữ 2–3","Speicher 4/5":"Bộ lưu trữ 4/5"});
+  Object.assign(EN, {"Entfernen":"Remove","Davon abziehen (Differenz, optional):":"Subtract this meter (difference, optional):","Tagesverbrauch heute (kWh, optional): eigene Kachel unten in der Karte":"Today’s consumption (kWh, optional): separate tile at the bottom of the card","Statuskachel ohne Leistungssensor hinzufügen (zeigt EIN oder AUS, zählt nicht zum Verbrauch):":"Add a status tile without a power sensor (shows ON or OFF; not counted as consumption):"});
+  Object.assign(VI, {"Entfernen":"Xóa","Davon abziehen (Differenz, optional):":"Trừ công tơ này (giá trị chênh lệch, không bắt buộc):","Tagesverbrauch heute (kWh, optional): eigene Kachel unten in der Karte":"Điện năng tiêu thụ hôm nay (kWh, không bắt buộc): ô riêng ở cuối thẻ","Statuskachel ohne Leistungssensor hinzufügen (zeigt EIN oder AUS, zählt nicht zum Verbrauch):":"Thêm ô trạng thái không có cảm biến công suất (hiển thị BẬT hoặc TẮT; không tính vào điện tiêu thụ):"});
   WD.editorText = (value) => {
     if (typeof value !== 'string') return value;
     const dict = WD.state.lang === 'en' ? EN : WD.state.lang === 'vi' ? VI : null;
@@ -943,6 +945,8 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
       const base = value.slice(0, -11);
       if (Object.prototype.hasOwnProperty.call(dict, base)) return dict[base] + (WD.state.lang === 'vi' ? ' (không bắt buộc)' : ' (optional)');
     }
+    const proposal = value.match(/^Vorschlag übernehmen: (.+)$/);
+    if (proposal) return (WD.state.lang === 'vi' ? 'Áp dụng đề xuất: ' : 'Use suggestion: ') + proposal[1];
     const stringField = value.match(/^String (\d+): (Leistung|Name)$/);
     if (stringField) return (WD.state.lang === 'vi' ? 'Chuỗi ' : 'String ') + stringField[1] + ': ' + (stringField[2] === 'Leistung' ? (WD.state.lang === 'vi' ? 'Công suất' : 'Power') : (WD.state.lang === 'vi' ? 'Tên' : 'Name'));
     const summaryPrefixes = [
