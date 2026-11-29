@@ -932,6 +932,8 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
   "Langzeit-Ansicht (alle Jahre, Reiter \"Gesamt\")": "Chế độ xem dài hạn (tất cả các năm, tab “Tổng”)",
   "Importierte PV-Historie (Statistik-ID)": "Dữ liệu lịch sử PV đã nhập (ID thống kê)"
 });
+  Object.assign(EN, {"Batterie":"Main battery","Speicher":"Additional storage 2–3","Speicher 4/5":"Storage 4/5"});
+  Object.assign(VI, {"Batterie":"Bộ lưu trữ chính","Speicher":"Bộ lưu trữ 2–3","Speicher 4/5":"Bộ lưu trữ 4/5"});
   WD.editorText = (value) => {
     if (typeof value !== 'string') return value;
     const dict = WD.state.lang === 'en' ? EN : WD.state.lang === 'vi' ? VI : null;
