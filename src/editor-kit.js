@@ -53,7 +53,7 @@
         root.appendChild(bar);
         if (this._tab === 'wiz') {
           this._wiz = WD.createWizard({
-            steps: def.steps(), hass: this._hass, config: this._c,
+            steps: WD.localizeEditor(def.steps()), hass: this._hass, config: this._c,
             onChange: (cfg) => this._emit(Object.assign({}, cfg, { type: this._c.type })),
             done: () => { this._tab = 'form'; this._wiz = null; this._render(); },
           });
