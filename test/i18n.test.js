@@ -41,6 +41,7 @@ const captured = { de: new Set(), tr: {} };
 load('src/devices-i18n.js');
 load('src/stats-i18n.js');
 load('src/i18n-en.js');
+load('src/i18n-vi.js');
 load('src/i18n-nl.js');
 load('src/i18n-fr.js');
 load('src/i18n-fi.js');
