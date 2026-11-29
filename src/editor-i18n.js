@@ -788,6 +788,8 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
   "Alles ist gespeichert. Mit \"Fertig\" siehst du alle Felder, zum Beispiel für Gruppen. Abfallkalender, Überschussvorschläge und Netzalarm stellst du im YAML-Editor ein.": "Đã lưu tất cả. Chọn “Hoàn tất” để xem toàn bộ trường, ví dụ cấu hình nhóm. Lịch thu gom rác, đề xuất dùng điện dư và cảnh báo điện lưới được cấu hình trong YAML Editor."
 });
 
+  Object.assign(EN, {"{n} Geräte in {r} Räumen gefunden. Bestehende Räume ersetzen?":"Found {n} devices in {r} rooms. Replace existing rooms?","OK = ersetzen, Abbrechen = anhängen":"OK = replace, Cancel = append"});
+  Object.assign(VI, {"{n} Geräte in {r} Räumen gefunden. Bestehende Räume ersetzen?":"Tìm thấy {n} thiết bị trong {r} khu vực. Thay thế các khu vực hiện có?","OK = ersetzen, Abbrechen = anhängen":"OK = thay thế, Hủy = thêm vào"});
   WD.editorText = (value) => {
     if (typeof value !== 'string') return value;
     const dict = WD.state.lang === 'en' ? EN : WD.state.lang === 'vi' ? VI : null;
