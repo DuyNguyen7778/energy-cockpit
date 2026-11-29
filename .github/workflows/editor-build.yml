@@ -1,0 +1,33 @@
+name: Editor localization build and test
+
+on:
+  push:
+    branches:
+      - feature/editor-auto-language-v2
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Build distribution
+        run: npm run build
+      - name: Check JavaScript syntax
+        run: npm run check
+      - name: Run tests
+        run: npm test
+      - name: Upload test bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: energy-cockpit-editor-language-test
+          path: dist/energy-cockpit.js
+          if-no-files-found: error
