@@ -821,7 +821,7 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
       ['Einzelverbraucher: ', 'Individual consumers: ', 'Thiết bị riêng lẻ: '],
     ];
     for (const p of summaryPrefixes) if (value.startsWith(p[0])) return p[WD.state.lang === 'vi' ? 2 : 1] + WD.editorText(value.slice(p[0].length));
-    const more = value.match(/^(.*) und (\\d+) weitere$/);
+    const more = value.match(/^(.*) und (\d+) weitere$/);
     if (more) return WD.editorText(more[1]) + (WD.state.lang === 'vi' ? ' và ' + more[2] + ' bộ nữa' : ' and ' + more[2] + ' more');
     const batteryName = value.match(/^Name von Speicher (\d+)$/);
     if (batteryName) return (WD.state.lang === 'vi' ? 'Tên bộ lưu trữ ' : 'Battery ') + batteryName[1];
