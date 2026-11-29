@@ -799,6 +799,20 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
     }
     const stringField = value.match(/^String (\\d+): (Leistung|Name)$/);
     if (stringField) return (WD.state.lang === 'vi' ? 'Chuỗi ' : 'String ') + stringField[1] + ': ' + (stringField[2] === 'Leistung' ? (WD.state.lang === 'vi' ? 'Công suất' : 'Power') : (WD.state.lang === 'vi' ? 'Tên' : 'Name'));
+    const summaryPrefixes = [
+      ['PV gesamt: ', 'Total solar: ', 'Tổng PV: '],
+      ['Netzbezug gesamt: ', 'Total grid import: ', 'Tổng điện mua từ lưới: '],
+      ['Einspeisung gesamt: ', 'Total grid export: ', 'Tổng điện phát lên lưới: '],
+      ['Batterie: ', 'Battery storage: ', 'Bộ lưu trữ: '],
+      ['Preise: ', 'Prices: ', 'Giá điện: '],
+      ['Kosten pro Verbraucher: ', 'Costs per consumer: ', 'Chi phí theo thiết bị: '],
+      ['Langzeit-Ansicht: ', 'Long-term view: ', 'Chế độ xem dài hạn: '],
+      ['Raum: ', 'Room: ', 'Khu vực: '],
+      ['Zähler: ', 'Meters: ', 'Công tơ: '],
+      ['Herkunft: ', 'Energy sources: ', 'Nguồn điện: '],
+      ['Bewertung: ', 'Valuation: ', 'Cách định giá: '],
+    ];
+    for (const p of summaryPrefixes) if (value.startsWith(p[0])) return p[WD.state.lang === 'vi' ? 2 : 1] + value.slice(p[0].length);
     const batteryName = value.match(/^Name von Speicher (\\d+)$/);
     if (batteryName) return (WD.state.lang === 'vi' ? 'Tên bộ lưu trữ ' : 'Battery ') + batteryName[1];
     const batteryField = value.match(/^Speicher (\\d+): (.+)$/);
