@@ -32,7 +32,7 @@
       else if (kind === 'status') ok = ['input_boolean', 'binary_sensor', 'switch', 'light', 'fan', 'lock', 'cover'].indexOf(dom) >= 0;
       if (ok) out.push({ id, name: a.friendly_name || id, state: s.state, unit: u });
     });
-    return out.sort((x, y) => x.name.localeCompare(y.name, 'de'));
+    return out.sort((x, y) => x.name.localeCompare(y.name, WD.state.loc || undefined));
   };
 
   // Treffer nach Stichwörtern sortieren: Vorschläge zuerst
@@ -85,7 +85,7 @@
       label: 'display:block;font-weight:600;margin:12px 0 4px',
       help: 'font-size:.85em;opacity:.7;margin:2px 0 4px',
     };
-    const el = (tag, style, text) => { const e = document.createElement(tag); if (style) e.style.cssText = style; if (text !== undefined) e.textContent = text; return e; };
+    const el = (tag, style, text) => { const e = document.createElement(tag); if (style) e.style.cssText = style; if (text !== undefined) e.textContent = WD.editorText(text); return e; };
 
     const fieldSelect = (f) => {
       const wrap = el('div');
@@ -98,7 +98,7 @@
       // Nur die ersten 12 Vorschläge stehen oben, alle übrigen Treffer bleiben unten wählbar
       const top = sug.slice(0, 12);
       const rest = all.filter((e) => top.indexOf(e) < 0);
-      const opt = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; return o; };
+      const opt = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = WD.editorText(t); return o; };
       sel.appendChild(opt('', '— nicht verwenden —'));
       const mine = cur && !all.find((e) => e.id === cur) ? own(hass, cur) : null;
       if (mine) {
@@ -260,7 +260,7 @@
             const fr = el('label', css.help + ';margin-top:6px;display:flex;gap:8px;align-items:center'), fc = document.createElement('input');
             fc.type = 'checkbox'; fc.checked = it[f.dailyFromHomeKey] === true;
             fc.addEventListener('change', () => { if (fc.checked) it[f.dailyFromHomeKey] = true; else delete it[f.dailyFromHomeKey]; write(items); });
-            fr.appendChild(fc); fr.appendChild(document.createTextNode('Von „Haus heute“ abziehen'));
+            fr.appendChild(fc); fr.appendChild(document.createTextNode(WD.editorText('Von „Haus heute“ abziehen')));
             row.appendChild(fr);
           }
         }
