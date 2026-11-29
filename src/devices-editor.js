@@ -72,7 +72,7 @@
       }
       if (sws) dev.entity = sws.id; else { dev.entity = g.power.id; dev.lock = true; }
       const ar = areas[g.area];
-      const rn = ar ? ar.name : 'Sonstiges';
+      const rn = ar ? ar.name : T('ed.d.other');
       if (!rooms[rn]) rooms[rn] = { name: rn, devices: [] };
       if (ar && ar.icon && !rooms[rn].icon) rooms[rn].icon = ar.icon;
       rooms[rn].devices.push(dev);
@@ -104,7 +104,9 @@
     }
     set hass(h) {
       this._hass = h;
+      const oldLang = WD.state.lang;
       setLocale(h);
+      if (oldLang !== WD.state.lang && this._c && this._wrap) { this._render(); return; }
       (this._forms || []).forEach((f) => { f.hass = h; });
     }
     _emit() {
@@ -136,19 +138,20 @@
       ab.style.cssText = 'margin:0 0 14px;padding:12px;border:1px solid var(--primary-color,#03a9f4);border-radius:12px';
       const at = document.createElement('div');
       at.style.cssText = 'font-weight:700;margin-bottom:4px';
-      at.textContent = 'Assistent';
+      at.textContent = WD.editorText('Assistent');
       const ax = document.createElement('div');
       ax.style.cssText = 'font-size:.9em;opacity:.8;margin-bottom:8px';
-      ax.textContent = 'Legt Räume anhand der Bereiche in Home Assistant an und ordnet alle Geräte mit Leistungssensor zu (Schalter und Energiezähler desselben Geräts werden mit übernommen). Danach kannst du alles anpassen.';
+      ax.textContent = WD.editorText('Legt Räume anhand der Bereiche in Home Assistant an und ordnet alle Geräte mit Leistungssensor zu (Schalter und Energiezähler desselben Geräts werden mit übernommen). Danach kannst du alles anpassen.');
       ab.appendChild(at);
       ab.appendChild(ax);
-      ab.appendChild(this._btn('Räume und Geräte aus Bereichen vorschlagen', () => {
+      ab.appendChild(this._btn(WD.editorText('Räume und Geräte aus Bereichen vorschlagen'), () => {
         if (!this._hass) return;
         const sug = suggestRooms(this._hass);
-        if (!sug.length) { window.alert('Es wurden keine Geräte mit Leistungssensor gefunden.'); return; }
+        if (!sug.length) { window.alert(WD.editorText('Es wurden keine Geräte mit Leistungssensor gefunden.')); return; }
         const n = sug.reduce((a, r) => a + r.devices.length, 0);
         if (c.rooms.length) {
-          if (window.confirm(`${n} Geräte in ${sug.length} Räumen gefunden. Bestehende Räume ersetzen?\nOK = ersetzen, Abbrechen = anhängen`)) c.rooms = sug;
+          const question = WD.editorText('{n} Geräte in {r} Räumen gefunden. Bestehende Räume ersetzen?').replace('{n}', n).replace('{r}', sug.length) + '\n' + WD.editorText('OK = ersetzen, Abbrechen = anhängen');
+          if (window.confirm(question)) c.rooms = sug;
           else c.rooms = c.rooms.concat(sug);
         } else c.rooms = sug;
         this._emit();
@@ -167,7 +170,7 @@
       if (!customElements.get('ha-form')) {
         this._assist(w);
         const m = document.createElement('div');
-        m.textContent = 'Das Formular konnte nicht geladen werden. Bitte die Seite neu laden (Strg + F5) oder die Karte im YAML-Editor bearbeiten.';
+        m.textContent = WD.editorText('Das Formular konnte nicht geladen werden. Bitte die Seite neu laden (Strg + F5) oder die Karte im YAML-Editor bearbeiten.');
         w.appendChild(m);
         return;
       }

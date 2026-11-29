@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/editor-auto-language-v2
+      - fix/full-editor-localization
   pull_request:
     branches:
       - main

@@ -30,6 +30,7 @@ const load = (file) => vm.runInContext(readFileSync(path.join(root, file), 'utf8
 load('src/common.js');
 vm.runInContext('globalThis.WD = WD', context);
 load('src/i18n.js');
+load('src/editor-i18n.js');
 // Alle Übersetzungen mitschneiden, um Platzhalter und Tags gegen die deutschen Texte zu prüfen
 const captured = { de: new Set(), tr: {} };
 {
@@ -40,6 +41,7 @@ const captured = { de: new Set(), tr: {} };
 load('src/devices-i18n.js');
 load('src/stats-i18n.js');
 load('src/i18n-en.js');
+load('src/i18n-vi.js');
 load('src/i18n-nl.js');
 load('src/i18n-fr.js');
 load('src/i18n-fi.js');
@@ -48,6 +50,26 @@ load('src/flow-card.js');
 load('src/room-card.js');
 load('src/stats-card.js');
 const { WD } = context;
+
+test('localizes editor storage steps and numbered storage fields', () => {
+  WD.setLocale({ language: 'vi-VN' });
+  assert.equal(WD.T('ed.d.other'), 'Khác');
+  assert.equal(WD.editorText('Batteriespeicher'), 'Bộ lưu trữ chính');
+  assert.equal(WD.editorText('Batterie'), 'Bộ lưu trữ chính');
+  assert.equal(WD.editorText('Speicher'), 'Bộ lưu trữ 2–3');
+  assert.equal(WD.editorText('Speicher 4/5'), 'Bộ lưu trữ 4/5');
+  assert.equal(WD.editorText('Weitere Speicher'), 'Các bộ lưu trữ bổ sung');
+  assert.equal(WD.editorText('Noch mehr Speicher'), 'Các bộ lưu trữ bổ sung 4 và 5');
+  assert.equal(WD.editorText('Name von Speicher 3'), 'Tên bộ lưu trữ 3');
+  assert.equal(WD.editorText('Speicher 5: Ladestand (%)'), 'Bộ lưu trữ 5: mức dung lượng (SOC, %)');
+  assert.equal(WD.editorText('String 2: Leistung'), 'Chuỗi 2: Công suất');
+  assert.equal(WD.editorText('Vorschlag übernehmen: sensor.pv_power'), 'Áp dụng đề xuất: sensor.pv_power');
+  assert.equal(WD.editorText('Entfernen'), 'Xóa');
+  assert.equal(WD.editorText('Solar: nicht gewählt'), 'Điện mặt trời: chưa chọn');
+  assert.equal(WD.editorText('Batterie: sensor.battery und 2 weitere'), 'Bộ lưu trữ: sensor.battery và 2 bộ nữa');
+  WD.setLocale({ language: 'en-GB' });
+  assert.equal(WD.editorText('Speicher 4: Kapazität (kWh)'), 'Battery 4: capacity (kWh)');
+});
 
 test('selects Dutch from a regional Home Assistant language and formats numbers accordingly', () => {
   WD.setLocale({ language: 'nl-NL', config: { currency: 'EUR' } });
