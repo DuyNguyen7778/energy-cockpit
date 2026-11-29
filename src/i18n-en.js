@@ -196,6 +196,6 @@ WD.addTranslations('en', {
   "ed.d.t.console": "Game console",
   "ed.d.t.coffee": "Coffee machine",
   "ed.d.t.heat": "Heating",
-  "ed.d.t.plug": "Plug"
+  "ed.d.t.plug": "Plug",
   "ed.d.other": "Other",
 });
