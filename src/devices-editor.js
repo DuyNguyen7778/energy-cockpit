@@ -150,7 +150,8 @@
         if (!sug.length) { window.alert(WD.editorText('Es wurden keine Geräte mit Leistungssensor gefunden.')); return; }
         const n = sug.reduce((a, r) => a + r.devices.length, 0);
         if (c.rooms.length) {
-          if (window.confirm(WD.editorText('{n} Geräte in {r} Räumen gefunden. Bestehende Räume ersetzen?\\nOK = ersetzen, Abbrechen = anhängen').replace('{n}', n).replace('{r}', sug.length))) c.rooms = sug;
+          const question = WD.editorText('{n} Geräte in {r} Räumen gefunden. Bestehende Räume ersetzen?').replace('{n}', n).replace('{r}', sug.length) + '\\n' + WD.editorText('OK = ersetzen, Abbrechen = anhängen');
+          if (window.confirm(question)) c.rooms = sug;
           else c.rooms = c.rooms.concat(sug);
         } else c.rooms = sug;
         this._emit();
