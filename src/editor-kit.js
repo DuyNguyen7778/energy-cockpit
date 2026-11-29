@@ -19,7 +19,7 @@
         const s = JSON.stringify(c || {});
         if (this._last === s) return; // eigene Änderung: nicht neu aufbauen (Eingabefokus bleibt erhalten)
         this._c = JSON.parse(s);
-        if (!this._tab) this._tab = def.needsSetup(this._c) ? 'wiz' : 'form';
+        if (!this._tab) this._tab = def.initialTab || (def.needsSetup(this._c) ? 'wiz' : 'form');
         this._wiz = null;
         this._render();
       }
