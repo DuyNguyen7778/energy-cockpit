@@ -350,7 +350,6 @@ WD.addTranslations('vi', {
   'room.copied': 'Đã sao chép',
   'room.since': 'Dữ liệu từ',
   'room.unconf': 'Chưa thiết lập. Hãy chỉnh sửa thẻ (biểu tượng bút): <b>trình hướng dẫn</b> sẽ giúp bạn chọn công tơ.',
-,
   "ed.d.title": "Tiêu đề",
   "ed.d.home": "Điện tiêu thụ trong nhà (công suất)",
   "ed.d.price": "Giá mua điện lưới (cảm biến, mỗi kWh)",
