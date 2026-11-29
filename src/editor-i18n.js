@@ -75,8 +75,8 @@
     'Assistent':'Trình hướng dẫn','Alle Felder':'Tất cả trường','Formular wird geladen …':'Đang tải biểu mẫu…',
     'Das Formular konnte nicht geladen werden. Bitte den Assistenten oder den YAML-Editor verwenden.':'Không thể tải biểu mẫu. Hãy dùng trình hướng dẫn hoặc YAML Editor.',
     'Weiter':'Tiếp theo','Zurück':'Quay lại','Fertig':'Hoàn tất','Überspringen':'Bỏ qua','Optional':'Tùy chọn',
-    'Solar':'Điện mặt trời','Solaranlage':'Hệ thống điện mặt trời','Netz':'Điện lưới','Stromnetz':'Điện lưới','Batterie':'Pin lưu trữ','Haus':'Nhà',
-    'Zusammenfassung':'Tổng kết','Verbraucher':'Thiết bị tiêu thụ','Weitere Speicher':'Pin lưu trữ khác',
+    'Solar':'Điện mặt trời','Solaranlage':'Hệ thống điện mặt trời','Netz':'Điện lưới','Stromnetz':'Điện lưới','Batterie':'Bộ lưu trữ','Haus':'Nhà',
+    'Zusammenfassung':'Tổng kết','Verbraucher':'Thiết bị tiêu thụ','Weitere Speicher':'Các bộ lưu trữ bổ sung',
     'Differenz: abziehen (Sensor, W), z. B. Zähler 2 einer Zählerkaskade':'Trừ chênh lệch (cảm biến W), ví dụ công tơ thứ hai',
     'Differenz: dazurechnen (Sensor, W, optional)':'Cộng thêm chênh lệch (cảm biến W, không bắt buộc)',
     'CO₂-Intensität (g/kWh, z. B. Electricity Maps)':'Cường độ CO₂ (g/kWh, ví dụ Electricity Maps)',
@@ -629,6 +629,24 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
   "Cỡ chữ": "Cỡ chữ"
 });
 
+  Object.assign(EN, {
+  "Legt Räume anhand der Bereiche in Home Assistant an und ordnet alle Geräte mit Leistungssensor zu (Schalter und Energiezähler desselben Geräts werden mit übernommen). Danach kannst du alles anpassen.": "Creates rooms from Home Assistant areas and adds devices with power sensors. Switches and energy meters belonging to the same device are included. You can edit everything afterwards.",
+  "Räume und Geräte aus Bereichen vorschlagen": "Suggest rooms and devices from areas",
+  "Es wurden keine Geräte mit Leistungssensor gefunden.": "No devices with power sensors were found.",
+  "{n} Geräte in {r} Räumen gefunden. Bestehende Räume ersetzen?\\nOK = ersetzen, Abbrechen = anhängen": "Found {n} devices in {r} rooms. Replace existing rooms?\\nOK = replace, Cancel = append",
+  "Das Formular konnte nicht geladen werden. Bitte die Seite neu laden (Strg + F5) oder die Karte im YAML-Editor bearbeiten.": "The form could not be loaded. Reload the page (Ctrl + F5) or edit the card in YAML.",
+  "Optional. Standardmäßig folgt der Editor automatisch der Home-Assistant-Profilsprache. Die Anzeigesprache der Karte kann hier unabhängig davon festgelegt werden. Zahlen- und Uhrzeitformat richten sich nach deinem Profil.": "Optional. The editor automatically follows your Home Assistant profile language. The card display language can be set independently here. Number and time formats follow your profile.",
+  "Nicht verwendbar": "Not available"
+});
+  Object.assign(VI, {
+  "Legt Räume anhand der Bereiche in Home Assistant an und ordnet alle Geräte mit Leistungssensor zu (Schalter und Energiezähler desselben Geräts werden mit übernommen). Danach kannst du alles anpassen.": "Tự tạo khu vực từ các Area trong Home Assistant và thêm thiết bị có cảm biến công suất. Công tắc và công tơ điện năng thuộc cùng thiết bị cũng được thêm vào. Sau đó bạn có thể chỉnh sửa lại.",
+  "Räume und Geräte aus Bereichen vorschlagen": "Đề xuất khu vực và thiết bị từ Areas",
+  "Es wurden keine Geräte mit Leistungssensor gefunden.": "Không tìm thấy thiết bị nào có cảm biến công suất.",
+  "{n} Geräte in {r} Räumen gefunden. Bestehende Räume ersetzen?\\nOK = ersetzen, Abbrechen = anhängen": "Tìm thấy {n} thiết bị trong {r} khu vực. Thay thế các khu vực hiện có?\\nOK = thay thế, Hủy = thêm vào",
+  "Das Formular konnte nicht geladen werden. Bitte die Seite neu laden (Strg + F5) oder die Karte im YAML-Editor bearbeiten.": "Không thể tải biểu mẫu. Hãy tải lại trang (Ctrl + F5) hoặc chỉnh sửa thẻ trong YAML.",
+  "Optional. Standardmäßig folgt der Editor automatisch der Home-Assistant-Profilsprache. Die Anzeigesprache der Karte kann hier unabhängig davon festgelegt werden. Zahlen- und Uhrzeitformat richten sich nach deinem Profil.": "Không bắt buộc. Trình chỉnh sửa tự động theo ngôn ngữ hồ sơ Home Assistant. Có thể đặt riêng ngôn ngữ hiển thị của thẻ tại đây. Định dạng số và giờ theo hồ sơ của bạn.",
+  "Nicht verwendbar": "Không sử dụng được"
+});
   WD.editorText = (value) => {
     if (typeof value !== 'string') return value;
     const dict = WD.state.lang === 'en' ? EN : WD.state.lang === 'vi' ? VI : null;
