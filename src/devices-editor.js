@@ -72,7 +72,7 @@
       }
       if (sws) dev.entity = sws.id; else { dev.entity = g.power.id; dev.lock = true; }
       const ar = areas[g.area];
-      const rn = ar ? ar.name : 'Sonstiges';
+      const rn = ar ? ar.name : T('ed.d.other');
       if (!rooms[rn]) rooms[rn] = { name: rn, devices: [] };
       if (ar && ar.icon && !rooms[rn].icon) rooms[rn].icon = ar.icon;
       rooms[rn].devices.push(dev);
@@ -150,7 +150,7 @@
         if (!sug.length) { window.alert(WD.editorText('Es wurden keine Geräte mit Leistungssensor gefunden.')); return; }
         const n = sug.reduce((a, r) => a + r.devices.length, 0);
         if (c.rooms.length) {
-          const question = WD.editorText('{n} Geräte in {r} Räumen gefunden. Bestehende Räume ersetzen?').replace('{n}', n).replace('{r}', sug.length) + '\\n' + WD.editorText('OK = ersetzen, Abbrechen = anhängen');
+          const question = WD.editorText('{n} Geräte in {r} Räumen gefunden. Bestehende Räume ersetzen?').replace('{n}', n).replace('{r}', sug.length) + '\n' + WD.editorText('OK = ersetzen, Abbrechen = anhängen');
           if (window.confirm(question)) c.rooms = sug;
           else c.rooms = c.rooms.concat(sug);
         } else c.rooms = sug;
