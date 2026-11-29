@@ -255,7 +255,7 @@ WD.addTranslations('vi', {
   'st.eta': "Hoàn vốn khoảng <b>{y} {cur}</b> mỗi năm",
   'st.paid': '<b>Hệ thống đã hoàn vốn 🎉</b>',
   'st.eta.far': 'Không đủ dữ liệu để dự báo đáng tin cậy',
-  'st.price.warn': '⚠ Giá điện chỉ là {p} ¢/kWh: trường này yêu cầu nhập đơn vị cent (ví dụ 23.88), không phải euro.',
+  'st.price.warn': '⚠ Giá điện chỉ {p} cent/kWh: trường này yêu cầu nhập đơn vị <b>cent</b> (ví dụ 23.88), không phải euro.',
 
   'st.glcost': "<b>{x}</b><i>{cur}</i><small>mỗi năm</small>",
   'st.gltip': 'Mức công suất trung bình thấp nhất theo giờ từ 00:00–05:00, tính trung vị của {n} đêm gần nhất',
