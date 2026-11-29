@@ -307,6 +307,26 @@
       const base = value.slice(0, -11);
       if (Object.prototype.hasOwnProperty.call(dict, base)) return dict[base] + (WD.state.lang === 'vi' ? ' (không bắt buộc)' : ' (optional)');
     }
+    const stringField = value.match(/^String (\\d+): (Leistung|Name)$/);
+    if (stringField) return (WD.state.lang === 'vi' ? 'Chuỗi ' : 'String ') + stringField[1] + ': ' + (stringField[2] === 'Leistung' ? (WD.state.lang === 'vi' ? 'Công suất' : 'Power') : (WD.state.lang === 'vi' ? 'Tên' : 'Name'));
+    const batteryName = value.match(/^Name von Speicher (\\d+)$/);
+    if (batteryName) return (WD.state.lang === 'vi' ? 'Tên pin lưu trữ ' : 'Battery ') + batteryName[1];
+    const batteryField = value.match(/^Speicher (\\d+): (.+)$/);
+    if (batteryField) {
+      const labels = {
+        'Lade-/Entladeleistung': ['charge/discharge power', 'công suất sạc/xả'],
+        'Ladestand (%)': ['state of charge (%)', 'mức pin (%)'],
+        'Kapazität (kWh)': ['capacity (kWh)', 'dung lượng (kWh)'],
+        'Ausgangsleistung ins Haus (AC-Abgabe)': ['output power to home (AC output)', 'công suất đầu ra cấp cho nhà (AC)'],
+        'AC-Ladung aus dem Haus': ['AC charging from home', 'công suất sạc AC từ nhà'],
+        'Temperatur': ['temperature', 'nhiệt độ'],
+        'Geladen heute (kWh)': ['charged today (kWh)', 'sạc hôm nay (kWh)'],
+        'Entladen heute (kWh)': ['discharged today (kWh)', 'xả hôm nay (kWh)'],
+        'hinter dem Zähler': ['behind the meter', 'phía sau công tơ']
+      };
+      const translated = labels[batteryField[2]];
+      if (translated) return (WD.state.lang === 'vi' ? 'Pin ' : 'Battery ') + batteryField[1] + ': ' + translated[WD.state.lang === 'vi' ? 1 : 0];
+    }
     return value;
   };
   WD.localizeEditor = (value) => {
