@@ -57,6 +57,9 @@ test('localizes editor storage steps and numbered storage fields', () => {
   assert.equal(WD.editorText('Noch mehr Speicher'), 'Các bộ lưu trữ bổ sung 4 và 5');
   assert.equal(WD.editorText('Name von Speicher 3'), 'Tên bộ lưu trữ 3');
   assert.equal(WD.editorText('Speicher 5: Ladestand (%)'), 'Bộ lưu trữ 5: mức dung lượng (SOC, %)');
+  assert.equal(WD.editorText('String 2: Leistung'), 'Chuỗi 2: Công suất');
+  assert.equal(WD.editorText('Solar: nicht gewählt'), 'Điện mặt trời: chưa chọn');
+  assert.equal(WD.editorText('Batterie: sensor.battery und 2 weitere'), 'Bộ lưu trữ: sensor.battery và 2 bộ nữa');
   WD.setLocale({ language: 'en-GB' });
   assert.equal(WD.editorText('Speicher 4: Kapazität (kWh)'), 'Battery 4: capacity (kWh)');
 });
