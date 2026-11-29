@@ -104,7 +104,9 @@
     }
     set hass(h) {
       this._hass = h;
+      const oldLang = WD.state.lang;
       setLocale(h);
+      if (oldLang !== WD.state.lang && this._c && this._wrap) { this._render(); return; }
       (this._forms || []).forEach((f) => { f.hass = h; });
     }
     _emit() {
