@@ -799,7 +799,7 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
       const base = value.slice(0, -11);
       if (Object.prototype.hasOwnProperty.call(dict, base)) return dict[base] + (WD.state.lang === 'vi' ? ' (không bắt buộc)' : ' (optional)');
     }
-    const stringField = value.match(/^String (\\d+): (Leistung|Name)$/);
+    const stringField = value.match(/^String (\d+): (Leistung|Name)$/);
     if (stringField) return (WD.state.lang === 'vi' ? 'Chuỗi ' : 'String ') + stringField[1] + ': ' + (stringField[2] === 'Leistung' ? (WD.state.lang === 'vi' ? 'Công suất' : 'Power') : (WD.state.lang === 'vi' ? 'Tên' : 'Name'));
     const summaryPrefixes = [
       ['PV gesamt: ', 'Total solar: ', 'Tổng PV: '],
@@ -815,9 +815,9 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
       ['Bewertung: ', 'Valuation: ', 'Cách định giá: '],
     ];
     for (const p of summaryPrefixes) if (value.startsWith(p[0])) return p[WD.state.lang === 'vi' ? 2 : 1] + value.slice(p[0].length);
-    const batteryName = value.match(/^Name von Speicher (\\d+)$/);
+    const batteryName = value.match(/^Name von Speicher (\d+)$/);
     if (batteryName) return (WD.state.lang === 'vi' ? 'Tên bộ lưu trữ ' : 'Battery ') + batteryName[1];
-    const batteryField = value.match(/^Speicher (\\d+): (.+)$/);
+    const batteryField = value.match(/^Speicher (\d+): (.+)$/);
     if (batteryField) {
       const labels = {
         'Lade-/Entladeleistung': ['charge/discharge power', 'công suất sạc/xả'],
