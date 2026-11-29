@@ -790,6 +790,8 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
 
   Object.assign(EN, {"{n} Geräte in {r} Räumen gefunden. Bestehende Räume ersetzen?":"Found {n} devices in {r} rooms. Replace existing rooms?","OK = ersetzen, Abbrechen = anhängen":"OK = replace, Cancel = append"});
   Object.assign(VI, {"{n} Geräte in {r} Räumen gefunden. Bestehende Räume ersetzen?":"Tìm thấy {n} thiết bị trong {r} khu vực. Thay thế các khu vực hiện có?","OK = ersetzen, Abbrechen = anhängen":"OK = thay thế, Hủy = thêm vào"});
+  Object.assign(EN, {"nicht gewählt":"not selected","keine":"none","berechnet":"calculated","umgekehrt":"inverted","aus Hauszählern":"from home meters","nicht ermittelt":"not determined","ohne Titel":"untitled","Bezug gesetzt":"import price set","ja":"yes","nein":"no","Solar: ":"Solar: ","Netz: ":"Grid: ","Haus: ":"Home: ","Einzelverbraucher: ":"Individual consumers: "});
+  Object.assign(VI, {"nicht gewählt":"chưa chọn","keine":"không có","berechnet":"được tính tự động","umgekehrt":"đã đảo dấu","aus Hauszählern":"từ công tơ tổng của nhà","nicht ermittelt":"chưa xác định","ohne Titel":"không có tiêu đề","Bezug gesetzt":"đã đặt giá mua điện","ja":"có","nein":"không","Solar: ":"Điện mặt trời: ","Netz: ":"Điện lưới: ","Haus: ":"Nhà: ","Einzelverbraucher: ":"Thiết bị riêng lẻ: "});
   WD.editorText = (value) => {
     if (typeof value !== 'string') return value;
     const dict = WD.state.lang === 'en' ? EN : WD.state.lang === 'vi' ? VI : null;
@@ -813,15 +815,21 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
       ['Zähler: ', 'Meters: ', 'Công tơ: '],
       ['Herkunft: ', 'Energy sources: ', 'Nguồn điện: '],
       ['Bewertung: ', 'Valuation: ', 'Cách định giá: '],
+      ['Solar: ', 'Solar: ', 'Điện mặt trời: '],
+      ['Netz: ', 'Grid: ', 'Điện lưới: '],
+      ['Haus: ', 'Home: ', 'Nhà: '],
+      ['Einzelverbraucher: ', 'Individual consumers: ', 'Thiết bị riêng lẻ: '],
     ];
-    for (const p of summaryPrefixes) if (value.startsWith(p[0])) return p[WD.state.lang === 'vi' ? 2 : 1] + value.slice(p[0].length);
+    for (const p of summaryPrefixes) if (value.startsWith(p[0])) return p[WD.state.lang === 'vi' ? 2 : 1] + WD.editorText(value.slice(p[0].length));
+    const more = value.match(/^(.*) und (\\d+) weitere$/);
+    if (more) return WD.editorText(more[1]) + (WD.state.lang === 'vi' ? ' và ' + more[2] + ' bộ nữa' : ' and ' + more[2] + ' more');
     const batteryName = value.match(/^Name von Speicher (\d+)$/);
     if (batteryName) return (WD.state.lang === 'vi' ? 'Tên bộ lưu trữ ' : 'Battery ') + batteryName[1];
     const batteryField = value.match(/^Speicher (\d+): (.+)$/);
     if (batteryField) {
       const labels = {
         'Lade-/Entladeleistung': ['charge/discharge power', 'công suất sạc/xả'],
-        'Ladestand (%)': ['state of charge (%)', 'mức pin (%)'],
+        'Ladestand (%)': ['state of charge (%)', 'mức dung lượng (SOC, %)'],
         'Kapazität (kWh)': ['capacity (kWh)', 'dung lượng (kWh)'],
         'Ausgangsleistung ins Haus (AC-Abgabe)': ['output power to home (AC output)', 'công suất đầu ra cấp cho nhà (AC)'],
         'AC-Ladung aus dem Haus': ['AC charging from home', 'công suất sạc AC từ nhà'],
