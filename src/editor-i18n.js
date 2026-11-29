@@ -333,8 +333,11 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
     return value;
   };
   WD.localizeEditor = (value) => {
+    if (value instanceof RegExp) return value;
     if (Array.isArray(value)) return value.map(WD.localizeEditor);
     if (!value || typeof value !== 'object') return WD.editorText(value);
+    const proto = Object.getPrototypeOf(value);
+    if (proto !== Object.prototype && proto !== null) return value;
     const out = {};
     Object.keys(value).forEach((key) => { out[key] = WD.localizeEditor(value[key]); });
     return out;
