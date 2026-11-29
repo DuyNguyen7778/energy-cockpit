@@ -14,7 +14,7 @@
     'Vorzeichen umkehren (der Sensor meldet den Verbrauch negativ)':'Invert sign (the sensor reports consumption as negative)',
     'Von „Haus heute“ abziehen':'Subtract from “Home today”','Anzeigename':'Display name','Alle passenden Sensoren':'All matching sensors',
     'Statuskachel (EIN oder AUS): ':'Status tile (ON or OFF): ','Verbraucher hinzufügen:':'Add consumer:',
-    '— nichts abziehen —':'— subtract nothing —','— nicht verwenden —':'— do not use —'
+    '— nichts abziehen —':'— subtract nothing —','— nicht verwenden —':'— do not use —',
     'PV-Leistung':'PV power','Anlagenleistung (kWp)':'System capacity (kWp)','Zusätzlich Watt je kWp anzeigen':'Show watts per kWp',
     'Sensor (Leistung)':'Power sensor','Sensor Ladestand (%)':'State of charge sensor (%)','Kapazität (kWh)':'Capacity (kWh)',
     'Bezug heute (kWh)':'Grid import today (kWh)','Einspeisung heute (kWh)':'Grid export today (kWh)',
@@ -60,7 +60,13 @@
   WD.editorText = (value) => {
     if (typeof value !== 'string') return value;
     const dict = WD.state.lang === 'en' ? EN : WD.state.lang === 'vi' ? VI : null;
-    return dict && Object.prototype.hasOwnProperty.call(dict, value) ? dict[value] : value;
+    if (!dict) return value;
+    if (Object.prototype.hasOwnProperty.call(dict, value)) return dict[value];
+    if (value.endsWith(' (optional)')) {
+      const base = value.slice(0, -11);
+      if (Object.prototype.hasOwnProperty.call(dict, base)) return dict[base] + (WD.state.lang === 'vi' ? ' (không bắt buộc)' : ' (optional)');
+    }
+    return value;
   };
   WD.localizeEditor = (value) => {
     if (Array.isArray(value)) return value.map(WD.localizeEditor);
