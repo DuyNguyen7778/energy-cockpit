@@ -52,12 +52,22 @@
         });
         root.appendChild(bar);
         if (this._tab === 'wiz') {
-          this._wiz = WD.createWizard({
-            steps: WD.localizeEditor(def.steps()), hass: this._hass, config: this._c,
-            onChange: (cfg) => this._emit(Object.assign({}, cfg, { type: this._c.type })),
-            done: () => { this._tab = 'form'; this._wiz = null; this._render(); },
-          });
-          root.appendChild(this._wiz.el);
+          try {
+            const rawSteps = typeof def.steps === 'function' ? def.steps() : def.steps;
+            this._wiz = WD.createWizard({
+              steps: WD.localizeEditor(rawSteps || []), hass: this._hass, config: this._c,
+              onChange: (cfg) => this._emit(Object.assign({}, cfg, { type: this._c.type })),
+              done: () => { this._tab = 'form'; this._wiz = null; this._render(); },
+            });
+            root.appendChild(this._wiz.el);
+          } catch (err) {
+            this._wiz = null;
+            const message = document.createElement('div');
+            message.style.cssText = 'padding:12px;border:1px solid var(--error-color,#db4437);border-radius:8px;color:var(--primary-text-color,inherit)';
+            message.textContent = WD.editorText('Không thể tải Trình hướng dẫn: ') + (err && err.message ? err.message : String(err));
+            root.appendChild(message);
+            console.error('[energy-cockpit] Wizard render failed:', err);
+          }
           return;
         }
         if (def.extra) def.extra(root, { config: () => this._c, hass: () => this._hass, emit: (c) => { this._emit(c); this._render(); } });
