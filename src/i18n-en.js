@@ -151,7 +151,6 @@ WD.addTranslations('en', {
   "st.eta.d": "paid off around <b>{yr}</b>",
   "bat.io.pv": "Solar input <b>{in}</b> · output <b>{out}</b>",
   "st.cc.title": "Cost per consumer",
-,
   "ed.d.title": "Title",
   "ed.d.home": "Home consumption (power)",
   "ed.d.price": "Grid import price (sensor, per kWh)",
