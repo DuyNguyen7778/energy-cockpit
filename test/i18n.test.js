@@ -30,6 +30,7 @@ const load = (file) => vm.runInContext(readFileSync(path.join(root, file), 'utf8
 load('src/common.js');
 vm.runInContext('globalThis.WD = WD', context);
 load('src/i18n.js');
+load('src/editor-i18n.js');
 // Alle Übersetzungen mitschneiden, um Platzhalter und Tags gegen die deutschen Texte zu prüfen
 const captured = { de: new Set(), tr: {} };
 {
@@ -48,6 +49,17 @@ load('src/flow-card.js');
 load('src/room-card.js');
 load('src/stats-card.js');
 const { WD } = context;
+
+test('localizes editor storage steps and numbered storage fields', () => {
+  WD.setLocale({ language: 'vi-VN' });
+  assert.equal(WD.editorText('Batteriespeicher'), 'Bộ lưu trữ chính');
+  assert.equal(WD.editorText('Weitere Speicher'), 'Các bộ lưu trữ bổ sung');
+  assert.equal(WD.editorText('Noch mehr Speicher'), 'Các bộ lưu trữ bổ sung 4 và 5');
+  assert.equal(WD.editorText('Name von Speicher 3'), 'Tên bộ lưu trữ 3');
+  assert.equal(WD.editorText('Speicher 5: Ladestand (%)'), 'Bộ lưu trữ 5: mức pin (%)');
+  WD.setLocale({ language: 'en-GB' });
+  assert.equal(WD.editorText('Speicher 4: Kapazität (kWh)'), 'Battery 4: capacity (kWh)');
+});
 
 test('selects Dutch from a regional Home Assistant language and formats numbers accordingly', () => {
   WD.setLocale({ language: 'nl-NL', config: { currency: 'EUR' } });
