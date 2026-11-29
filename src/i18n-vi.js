@@ -395,6 +395,6 @@ WD.addTranslations('vi', {
   "ed.d.t.console": "Máy chơi game",
   "ed.d.t.coffee": "Máy pha cà phê",
   "ed.d.t.heat": "Thiết bị sưởi",
-  "ed.d.t.plug": "Ổ cắm"
+  "ed.d.t.plug": "Ổ cắm",
   "ed.d.other": "Khác",
 });
