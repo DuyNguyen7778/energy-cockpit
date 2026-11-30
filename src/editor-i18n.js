@@ -1050,11 +1050,11 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
       const base = value.slice(0, -11);
       if (Object.prototype.hasOwnProperty.call(dict, base)) return dict[base] + (WD.state.lang === 'vi' ? ' (không bắt buộc)' : ' (optional)');
     }
-    const roomConfirm = value.match(/^(\\d+) Geräte in (\\d+) Räumen gefunden\\. Bestehende Räume ersetzen\\?\\nOK = ersetzen, Abbrechen = anhängen$/);
+    const roomConfirm = value.match(/^(\d+) Geräte in (\d+) Räumen gefunden\. Bestehende Räume ersetzen\?\nOK = ersetzen, Abbrechen = anhängen$/);
     if (roomConfirm) return WD.state.lang === 'vi'
-      ? `Tìm thấy ${roomConfirm[1]} thiết bị trong ${roomConfirm[2]} khu vực. Thay thế các khu vực hiện có?\\nOK = thay thế, Hủy = thêm vào`
+      ? `Tìm thấy ${roomConfirm[1]} thiết bị trong ${roomConfirm[2]} khu vực. Thay thế các khu vực hiện có?\nOK = thay thế, Hủy = thêm vào`
       : WD.state.lang === 'en'
-        ? `${roomConfirm[1]} devices found in ${roomConfirm[2]} areas. Replace existing areas?\\nOK = replace, Cancel = append`
+        ? `${roomConfirm[1]} devices found in ${roomConfirm[2]} areas. Replace existing areas?\nOK = replace, Cancel = append`
         : value;
     const proposal = value.match(/^Vorschlag übernehmen: (.+)$/);
     if (proposal) return (WD.state.lang === 'vi' ? 'Áp dụng đề xuất: ' : 'Use suggestion: ') + proposal[1];
