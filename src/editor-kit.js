@@ -45,7 +45,7 @@
         [['wiz', 'Assistent'], ['form', 'Alle Felder']].forEach(([k, t]) => {
           const b = document.createElement('button');
           b.type = 'button';
-          b.textContent = t;
+          b.textContent = WD.editorText(t);
           b.style.cssText = 'cursor:pointer;padding:8px 14px;border-radius:8px;font:inherit;border:1px solid var(--divider-color,#555);background:' + (this._tab === k ? 'var(--primary-color,#03a9f4)' : 'var(--secondary-background-color,#222)') + ';color:' + (this._tab === k ? 'var(--text-primary-color,#fff)' : 'var(--primary-text-color,#fff)');
           b.addEventListener('click', () => { this._tab = k; this._wiz = null; this._form = null; this._render(); });
           bar.appendChild(b);
