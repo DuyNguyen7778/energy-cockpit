@@ -957,7 +957,7 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
     'Wähle den Sensor, der die aktuelle Einspeisung ins Netz in Watt anzeigt.': 'Chọn cảm biến hiển thị công suất điện đang phát lên lưới (W).',
     'Wähle den Sensor, der die aktuelle Lade-/Entladeleistung der Batterie in Watt anzeigt.': 'Chọn cảm biến hiển thị công suất sạc/xả hiện tại của bộ lưu trữ (W).',
     'Für Speicher mit eigenen Solarmodulen, zum Beispiel Anker SOLIX Solarbank: PV 2 läuft durch den Speicher, nicht direkt ins Haus. Nummer des Speichers wie in den Kacheln (1 = main storage unit, 2 = first additional storage unit …). Der Speicher braucht „Ausgangsleistung ins Haus“ (AC-Abgabe) und gilt als hinter dem Zähler.': 'Dành cho bộ lưu trữ có các tấm pin mặt trời riêng, ví dụ Anker SOLIX Solarbank: PV 2 đi qua bộ lưu trữ, không cấp trực tiếp vào nhà. Số thứ tự bộ lưu trữ tương ứng với các ô hiển thị (1 = bộ lưu trữ chính, 2 = bộ lưu trữ bổ sung đầu tiên…). Cần cảm biến “Công suất đầu ra cấp cho nhà” (AC) và thiết bị được tính là bộ lưu trữ phía sau công tơ.',
-    'Mit \\"Farbe der größten Quelle\\" nimmt die Zahl über dem Haus die Farbe des largest Anteils im Ring an.': 'Khi bật “Màu theo nguồn điện lớn nhất”, số phía trên ngôi nhà sẽ mang màu của nguồn chiếm tỷ trọng lớn nhất trong biểu đồ vòng.'
+    'Mit "Farbe der größten Quelle" nimmt die Zahl über dem Haus die Farbe des largest Anteils im Ring an.': 'Khi bật “Màu theo nguồn điện lớn nhất”, số phía trên ngôi nhà sẽ mang màu của nguồn chiếm tỷ trọng lớn nhất trong biểu đồ vòng.'
   });
   WD.editorText = (value) => {
     if (typeof value !== 'string') return value;
