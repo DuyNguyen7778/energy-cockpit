@@ -66,7 +66,7 @@ test('localizes editor storage steps and numbered storage fields', () => {
   assert.equal(WD.editorText('Vorschlag übernehmen: sensor.pv_power'), 'Áp dụng đề xuất: sensor.pv_power');
   assert.equal(WD.editorText('Entfernen'), 'Xóa');
   assert.equal(WD.editorText('Solar: nicht gewählt'), 'Điện mặt trời: chưa chọn');
-  assert.equal(WD.editorText('Batterie: sensor.battery und 2 weitere'), 'Bộ lưu trữ: sensor.battery và 2 bộ nữa');
+  assert.equal(WD.editorText('Batterie: sensor.battery und 2 weitere'), 'Các bộ lưu trữ: sensor.battery và 2 bộ nữa');
   WD.setLocale({ language: 'en-GB' });
   assert.equal(WD.editorText('Speicher 4: Kapazität (kWh)'), 'Storage unit 4: capacity (kWh)');
   assert.equal(WD.editorText('Speicher'), 'Storage units 2–3');
