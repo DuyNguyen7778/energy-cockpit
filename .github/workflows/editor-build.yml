@@ -27,6 +27,13 @@ jobs:
         run: npm run check
       - name: Run tests
         run: npm test
+      - name: Check Vietnamese card translation coverage
+        run: |
+          npm run missing -- vi | tee /tmp/vi-missing.txt
+          if grep -q '^# vi: [1-9]' /tmp/vi-missing.txt; then
+            echo "Vietnamese card translations are incomplete"
+            exit 1
+          fi
       - name: Upload test bundle
         uses: actions/upload-artifact@v4
         with:
