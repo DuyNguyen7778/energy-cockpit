@@ -1035,7 +1035,11 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
     'Verbraucher hinzufügen:': 'Thêm thiết bị tiêu thụ:',
     '— Sensor wählen —': '— Chọn cảm biến —',
     'Statuskachel ohne Leistungssensor hinzufügen (zeigt EIN oder AUS, zählt nicht zum Verbrauch):': 'Thêm ô trạng thái không có cảm biến công suất (hiển thị BẬT hoặc TẮT, không tính vào điện tiêu thụ):',
-    '← Zurück': '← Quay lại'
+    '← Zurück': '← Quay lại',
+    'Legt Räume anhand der Bereiche in Home Assistant an und ordnet alle Geräte mit Leistungssensor zu (Schalter und Energiezähler desselben Geräts werden mit übernommen). Danach kannst du alles anpassen.': 'Tạo khu vực dựa trên các khu vực đã khai báo trong Home Assistant và tự gán các thiết bị có cảm biến công suất (đồng thời nhận diện công tắc và công tơ điện thuộc cùng thiết bị). Sau đó bạn có thể chỉnh sửa lại.',
+    'Räume und Geräte aus Bereichen vorschlagen': 'Đề xuất khu vực và thiết bị từ Home Assistant',
+    'Es wurden keine Geräte mit Leistungssensor gefunden.': 'Không tìm thấy thiết bị nào có cảm biến công suất.',
+    'Das Formular konnte nicht geladen werden. Bitte die Seite neu laden (Strg + F5) oder die Karte im YAML-Editor bearbeiten.': 'Không thể tải biểu mẫu. Hãy tải lại trang (Ctrl + F5) hoặc chỉnh sửa thẻ trong YAML Editor.'
   });
   WD.editorText = (value) => {
     if (typeof value !== 'string') return value;
@@ -1046,6 +1050,12 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
       const base = value.slice(0, -11);
       if (Object.prototype.hasOwnProperty.call(dict, base)) return dict[base] + (WD.state.lang === 'vi' ? ' (không bắt buộc)' : ' (optional)');
     }
+    const roomConfirm = value.match(/^(\\d+) Geräte in (\\d+) Räumen gefunden\\. Bestehende Räume ersetzen\\?\\nOK = ersetzen, Abbrechen = anhängen$/);
+    if (roomConfirm) return WD.state.lang === 'vi'
+      ? `Tìm thấy ${roomConfirm[1]} thiết bị trong ${roomConfirm[2]} khu vực. Thay thế các khu vực hiện có?\\nOK = thay thế, Hủy = thêm vào`
+      : WD.state.lang === 'en'
+        ? `${roomConfirm[1]} devices found in ${roomConfirm[2]} areas. Replace existing areas?\\nOK = replace, Cancel = append`
+        : value;
     const proposal = value.match(/^Vorschlag übernehmen: (.+)$/);
     if (proposal) return (WD.state.lang === 'vi' ? 'Áp dụng đề xuất: ' : 'Use suggestion: ') + proposal[1];
     const stringField = value.match(/^String (\d+): (Leistung|Name)$/);
