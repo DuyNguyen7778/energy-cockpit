@@ -310,6 +310,7 @@
   ];
 
   WD.defineEditor('energy-cockpit-flow-card-editor', {
+    initialTab: 'wiz',
     needsSetup: (c) => !(c.pv && c.pv.entity) && !(c.grid && (c.grid.entity || c.grid.power_import || c.grid.power_export)),
     steps,
     form: () => WD.flowForm(),
