@@ -410,6 +410,10 @@ footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(11
 /* groups_columns: breite Gruppen verteilen ihre Einträge auf mehrere Spalten */
 .groups.gc-fixed .its{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));column-gap:16px}
 .narrow .consumers{margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));justify-content:stretch}
+/* #119: hoechstens zwei Verbraucher nebeneinander. Die Klasse setzt _fit, wenn die Karte am Handy schon am kleinsten Massstab ist: dann wird nichts anderes kleiner, nur die Kacheln werden lesbar */
+.s3d .node.d3slim{grid-template-columns:minmax(0,96px) minmax(0,1fr)}
+.s3d.cmp .node.d3slim{grid-template-columns:52px minmax(0,1fr)}
+.narrow.c2 .consumers{grid-template-columns:repeat(auto-fit,minmax(max(130px,calc(50% - 8px)),1fr))}
 /* compact: Kurzansicht fürs Handy, alles Wichtige auf einen Blick (Erzeuger neben dem Ring, Gruppen ohne Geräteliste) */
 .cmp{padding:14px}
 .cmp header{margin-bottom:10px}
@@ -436,8 +440,16 @@ footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(11
 .cmp .tag{margin-top:6px;font-size:calc(.54rem*var(--ts,1));padding:2px 7px}
 .cmp .soc{margin-top:8px;height:7px}
 .cmp .soc-row{margin-top:4px;font-size:calc(.66rem*var(--ts,1))}
-.cmp .sub:not(.fco),.cmp .soc-row span,.cmp .mix,.cmp .hub-lbl,.cmp .b-sub,.cmp .b-chips,.wrap.cmp .groups .its,.cmp .c-sec{display:none}
+.cmp:not(.cmpd) .sub:not(.fco),.cmp:not(.cmpd) .soc-row span,.cmp .mix,.cmp .hub-lbl,.cmp .b-sub,.cmp .b-chips,.wrap.cmp .groups .its,.cmp:not(.cmpd) .c-sec{display:none}
+/* compact: info (ab Tablet): Kurzansicht mit allen Zeilen in den Kacheln und groesseren Zahlen */
+.wrap.cmpd .num,.wrap.cmpd .core .num{font-size:calc(1.7rem*var(--vs,1))}
+.wrap.cmpd .cons .num{font-size:calc(1.2rem*var(--vs,1))}
+.wrap.cmpd .grp .num{font-size:calc(1.3rem*var(--vs,1))}
+.wrap.cmpd .n-top{font-size:calc(.62rem*var(--ts,1))}
+.wrap.cmpd .sub,.wrap.cmpd .sub *,.wrap.cmpd .soc-row,.wrap.cmpd .soc-row *{font-size:calc(.66rem*var(--ts,1))}
+.wrap.cmpd .sub{margin-top:5px;line-height:1.4}
 .cmp .hub{max-width:130px}
+.wrap.cmp .bats{gap:10px 0}
 .cmp .core .hico{width:24px;height:24px;border-radius:8px;margin-bottom:2px}
 .cmp .core .hico ha-icon{--mdc-icon-size:16px}
 .cmp .core .num{font-size:calc(1.1rem*var(--vs,1)*var(--hs,1))}
@@ -1306,6 +1318,10 @@ class EnergyCockpitFlowCard extends HTMLElement {
     }
     const prev = this._scale;
     wrap.style.transform = ''; wrap.style.width = ''; card.style.height = '';
+    wrap.classList.remove('c2');
+    const n3d = this._s3d ? [...wrap.querySelectorAll('.node[data-k]')] : [];
+    const natural = () => n3d.forEach((n) => { if (n._nat3d) { n.classList.toggle('d3tall', n._nat3d[0]); n.classList.toggle('d3slim', n._nat3d[1]); } });
+    natural();
     if (this._c.fit_screen === false) return (this._scale = 1);
     const top = Math.max(0, this.getBoundingClientRect().top);
     const avail = window.innerHeight - top - (this._c.fit_margin === undefined ? 8 : this._c.fit_margin);
@@ -1316,12 +1332,34 @@ class EnergyCockpitFlowCard extends HTMLElement {
       wrap.style.width = (cw / s) + 'px';
       s = Math.max(0.55, Math.min(1, avail / wrap.offsetHeight));
     }
-    // Handy (#119): Muesste die Karte dafuer unter 80 % schrumpfen, waeren die Kacheln gequetscht und die Texte kaum lesbar.
-    // Dann in voller Groesse zeigen und scrollen
-    if (s < 0.8 && wrap.classList.contains('narrow')) s = 1;
+    // #95 (iPad): Das Einpassen macht die Kacheln breiter, das Bild blieb aber ueber dem Text stehen. Nur bei grosser Schrift und
+    // nicht am Handy: bei der Endbreite neu einordnen, und nur behalten, wenn die Karte dadurch niedriger wird oder groesser dargestellt werden kann
+    if (s < 1 && !this._cmp && wrap.matches('.ts-l:not(.narrow),.ts-xl:not(.narrow)') && n3d.some((n) => n.classList.contains('d3tall'))) {
+      const fitS = () => Math.max(0.55, Math.min(1, avail / wrap.offsetHeight));
+      const classify = (k) => { wrap.style.width = (cw / k) + 'px'; this._class3d(wrap, n3d, this._mode); };
+      wrap.style.width = (cw / s) + 'px';
+      const before = wrap.offsetHeight * s;
+      classify(s);
+      let t = fitS();
+      classify(t);
+      t = Math.min(t, fitS()); // wird sie schmaler gestellt als zuletzt eingeordnet, dann nur breiter, nie enger
+      wrap.style.width = (cw / t) + 'px';
+      if (wrap.offsetHeight * t < before - 1 || t > s + 0.01) s = t;
+      else natural();
+    }
     // Kleine Abweichungen ignorieren: Jede Breitenänderung bricht Kacheln anders um und löst sonst die nächste Anpassung aus.
     // Vergrößern erst ab 4 %, Verkleinern ab 1,5 % (dann läuft wirklich etwas über).
     if (prev && cw === this._fitW && avail === this._fitA && ((s > prev && s - prev < 0.04) || (s < prev && prev - s < 0.015))) s = prev;
+    // #119: Erst nach dem Massstab entscheiden, damit zwei Verbraucher je Reihe die uebrige Karte nie verkleinern
+    if (s <= 0.551 && wrap.matches('.narrow.ts-l,.narrow.ts-xl')) wrap.classList.add('c2');
+    // compact: info: Beim Verbreitern koennen die Verbraucher anders umbrechen, die Karte waere dann unten abgeschnitten. Schrittweise nachfassen
+    if (s < 1 && wrap.classList.contains('cmpd')) {
+      for (let i = 0; i < 30 && s > 0.55; i++) {
+        wrap.style.width = (cw / s) + 'px';
+        if (wrap.offsetHeight * s <= avail) break;
+        s = Math.max(0.55, s - 0.01);
+      }
+    }
     if (s < 1) {
       wrap.style.width = (cw / s) + 'px';
       wrap.style.transform = 'scale(' + s + ')';
@@ -1352,13 +1390,29 @@ class EnergyCockpitFlowCard extends HTMLElement {
     const sw = wrap.style.width;
     wrap.style.width = '';
     const nodes = [...wrap.querySelectorAll('.node[data-k]')];
-    nodes.forEach((n) => n.classList.remove('d3tall'));
+    this._class3d(wrap, nodes, mode);
+    nodes.forEach((n) => { n._nat3d = [n.classList.contains('d3tall'), n.classList.contains('d3slim')]; });
+    wrap.style.width = sw;
+    this._forceFit = true;
+  }
+  // Ordnet jede Kachel bei der gerade eingestellten Breite ein: Bild daneben, klein daneben (d3slim) oder darueber (d3tall)
+  _class3d(wrap, nodes, mode) {
+    nodes.forEach((n) => n.classList.remove('d3tall', 'd3slim'));
     const ts = parseFloat(getComputedStyle(wrap).getPropertyValue('--ts')) || 1;
     // #67: Das Bild neben dem Text wächst mit der Schrift (bis 1,4×), also braucht die Kachel entsprechend mehr Breite
     const need = (this._cmp ? 185 : mode === 'wide' ? 320 : mode === 'narrow' ? 280 : 300) + (ts - 1) * 120 + (Math.min(ts, 1.4) - 1) * (this._cmp ? 52 : 132);
-    nodes.map((n) => n.offsetWidth).forEach((nw, i) => nodes[i].classList.toggle('d3tall', nw > 0 && nw < need));
-    wrap.style.width = sw;
-    this._forceFit = true;
+    // #95: Dazwischen eine Stufe: Bild bleibt neben dem Text, waechst aber nicht mit der Schrift. Sonst verdoppelt sich die Kachelhoehe schon durch 0,1 mehr Schrift
+    const slim = need - (Math.min(Math.max(ts, 1), 1.4) - 1) * (this._cmp ? 52 : 132);
+    nodes.map((n) => n.offsetWidth).forEach((nw, i) => {
+      nodes[i].classList.toggle('d3tall', nw > 0 && nw < slim);
+      nodes[i].classList.toggle('d3slim', nw >= slim && nw < need);
+    });
+    // Die Zwischenstufe nur, wenn darin nachgemessen nichts abgeschnitten wird oder ueber den Rand ragt, sonst Bild ueber den Text wie bisher
+    nodes.filter((n) => n.classList.contains('d3slim')).forEach((n) => {
+      const right = n.getBoundingClientRect().right, pic = n.querySelector('.o3d');
+      const cut = [...n.querySelectorAll('*')].some((x) => x !== pic && !(pic && pic.contains(x)) && !x.children.length && x.textContent.trim() && ((x.clientWidth && x.scrollWidth > x.clientWidth + 1) || x.getBoundingClientRect().right > right + 1));
+      if (cut) { n.classList.remove('d3slim'); n.classList.add('d3tall'); }
+    });
   }
   _layout() {
     // 3D: Die Linien enden am Ring um das Haus, nicht an der ganzen Hub-Fläche mit der Zahl
@@ -1373,13 +1427,15 @@ class EnergyCockpitFlowCard extends HTMLElement {
       this._mode = mode;
     }
     // compact: true/immer | auto (nur auf schmalen Bildschirmen, z. B. Handy) | false/aus (Standard)
-    const cm = this._c.compact, cmp = cm === true || cm === 'immer' || (cm === 'auto' && mode === 'narrow');
+    const cm = this._c.compact, cmp = cm === true || cm === 'immer' || cm === 'info' || (cm === 'auto' && mode === 'narrow');
     if (cmp !== !!this._cmp) {
       this._cmp = cmp;
       this._build();
       if (this._hass) this._update();
       return;
     }
+    // Am Handy waeren drei Spalten mit allen Zeilen zu eng, dort bleibt es bei der normalen Kurzansicht
+    wrap.classList.toggle('cmpd', cm === 'info' && mode !== 'narrow');
     if (this._s3d) this._tall3d(wrap, w, mode);
     const k0 = this._fit();
     const sr = st.getBoundingClientRect();
