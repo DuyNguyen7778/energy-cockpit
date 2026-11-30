@@ -371,6 +371,7 @@ WD.addTranslations('vi', {
   "ed.d.color": "Màu (ví dụ 248,113,113)",
   "ed.d.image": "Logo (URL hình ảnh, thay biểu tượng)",
   "ed.d.dev": "Thiết bị",
+  "ed.d.dev_name": "Tên thiết bị",
   "ed.d.type": "Loại thiết bị",
   "ed.d.entity": "Công tắc (bật/tắt)",
   "ed.d.power": "Công suất (cảm biến)",
