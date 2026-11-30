@@ -938,6 +938,17 @@ Object.assign(EN, Object.fromEntries([["Optional. Zum Beispiel 9.8 für 9,8 kWp.
   Object.assign(VI, {"Entfernen":"Xóa","Davon abziehen (Differenz, optional):":"Trừ công tơ này (giá trị chênh lệch, không bắt buộc):","Tagesverbrauch heute (kWh, optional): eigene Kachel unten in der Karte":"Điện năng tiêu thụ hôm nay (kWh, không bắt buộc): ô riêng ở cuối thẻ","Statuskachel ohne Leistungssensor hinzufügen (zeigt EIN oder AUS, zählt nicht zum Verbrauch):":"Thêm ô trạng thái không có cảm biến công suất (hiển thị BẬT hoặc TẮT; không tính vào điện tiêu thụ):"});
   Object.assign(EN, {"Batterie":"Main storage unit","Batteriespeicher":"Main battery storage","Weitere Speicher":"Additional storage units","Weitere Speicher (2. bis 5.)":"Additional storage units (2–5)","Noch mehr Speicher":"More storage units (4–5)","Speicher":"Storage units 2–3","Speicher 4/5":"Storage units 4–5","Speicher hinter dem Zähler (zählt wie ein Gerät im Haus)":"Storage unit behind the meter (counted as a home device)","Eigenbedarf des Speichers (Sensor, optional)":"Storage unit self-consumption (sensor, optional)","Läuft durch Speicher Nr. (0 = direkt ins Haus)":"Flows through storage unit no. (0 = directly to home)","Batterie lädt":"Storage unit charging","Batterie entlädt":"Storage unit discharging","Batterie (Ruhezustand)":"Storage unit idle","Sensor Ladestand (%)":"State of charge (SOC) sensor (%)","Kapazität (kWh)":"Storage capacity (kWh)","Ladestand (%)":"State of charge (SOC, %)","Batteriekapazität (kWh)":"Battery storage capacity (kWh)"});
   Object.assign(VI, {"Batterie":"Bộ lưu trữ chính","Batteriespeicher":"Bộ lưu trữ chính","Weitere Speicher":"Các bộ lưu trữ bổ sung","Weitere Speicher (2. bis 5.)":"Các bộ lưu trữ bổ sung (2–5)","Noch mehr Speicher":"Bộ lưu trữ 4–5","Speicher":"Bộ lưu trữ 2–3","Speicher 4/5":"Bộ lưu trữ 4–5","Speicher hinter dem Zähler (zählt wie ein Gerät im Haus)":"Bộ lưu trữ phía sau công tơ (được tính như một thiết bị trong nhà)","Eigenbedarf des Speichers (Sensor, optional)":"Điện tự dùng của bộ lưu trữ (cảm biến, không bắt buộc)","Läuft durch Speicher Nr. (0 = direkt ins Haus)":"Đi qua bộ lưu trữ số (0 = cấp trực tiếp cho nhà)","Batterie lädt":"Bộ lưu trữ đang sạc","Batterie entlädt":"Bộ lưu trữ đang xả","Batterie (Ruhezustand)":"Bộ lưu trữ ở trạng thái nghỉ","Sensor Ladestand (%)":"Cảm biến mức dung lượng (SOC, %)","Kapazität (kWh)":"Dung lượng bộ lưu trữ (kWh)","Ladestand (%)":"Mức dung lượng (SOC, %)","Batteriekapazität (kWh)":"Dung lượng bộ lưu trữ chính (kWh)"});
+  Object.assign(EN, {
+    'Immer, mit Zusatzinfos (Tablet)':'Always, with extra details (tablet)',
+    'Immer, mit Zusatzinfos':'Always, with extra details',
+    'Das Formular konnte nicht geladen werden. Bitte den Assistenten oder den YAML-Editor verwenden.':'The form could not be loaded. Please use the wizard or YAML editor.'
+  });
+  Object.assign(VI, {
+    'Immer, mit Zusatzinfos (Tablet)':'Luôn hiển thị, kèm thông tin bổ sung (máy tính bảng)',
+    'Immer, mit Zusatzinfos':'Luôn hiển thị, kèm thông tin bổ sung',
+    'Das Formular konnte nicht geladen werden. Bitte den Assistenten oder den YAML-Editor verwenden.':'Không thể tải biểu mẫu. Hãy dùng Trình hướng dẫn hoặc YAML Editor.',
+    'Nicht genug Daten für eine sinnvolle Prognose':'Chưa đủ dữ liệu để đưa ra dự báo đáng tin cậy'
+  });
   WD.editorText = (value) => {
     if (typeof value !== 'string') return value;
     const dict = WD.state.lang === 'en' ? EN : WD.state.lang === 'vi' ? VI : null;

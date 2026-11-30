@@ -53,7 +53,17 @@
       return r.area_id || (r.device_id && devs[r.device_id] && devs[r.device_id].area_id) || '';
     };
     const groups = {};
-    power.forEach((e) => {
+    // Wechselrichter, Netzzaehler, Speicher und Co. sind keine Verbraucher. Mit eigenem Schalter (Steckdose) bleibt ein Geraet,
+    // ausser es ist eindeutig die Erzeugung
+    const infra = /grid|netz|smart.?meter|power.?meter|stromz|inverter|wechselrichter|solar|(^|[ _.])pv|batter|akku|speicher|balkonkraft|bkw|hausverbrauch|house.?load|home.?(load|consumption)|einspeis|bezug|eingangsleistung|mppt|forecast|prognose/i;
+    const gen = /inverter|wechselrichter|balkonkraft|bkw|solarbank/i;
+    const isInfra = (e) => {
+      const d = devs[devOf(e.id)];
+      const t = e.id + ' ' + e.name + ' ' + ((d && (d.name_by_user || d.name)) || '');
+      const plug = devOf(e.id) && sw.some((s) => devOf(s.id) === devOf(e.id) && /^(switch|light)\./.test(s.id));
+      return gen.test(t) || (!plug && infra.test(t));
+    };
+    power.filter((e) => !isInfra(e)).forEach((e) => {
       const dk = devOf(e.id) || e.id;
       if (!groups[dk]) groups[dk] = { power: e, area: areaOf(e.id), dev: devOf(e.id) };
     });
@@ -72,7 +82,7 @@
       }
       if (sws) dev.entity = sws.id; else { dev.entity = g.power.id; dev.lock = true; }
       const ar = areas[g.area];
-      const rn = ar ? ar.name : T('ed.d.other');
+      const rn = ar ? ar.name : 'Sonstiges';
       if (!rooms[rn]) rooms[rn] = { name: rn, devices: [] };
       if (ar && ar.icon && !rooms[rn].icon) rooms[rn].icon = ar.icon;
       rooms[rn].devices.push(dev);
@@ -104,9 +114,7 @@
     }
     set hass(h) {
       this._hass = h;
-      const oldLang = WD.state.lang;
       setLocale(h);
-      if (oldLang !== WD.state.lang && this._c && this._wrap) { this._render(); return; }
       (this._forms || []).forEach((f) => { f.hass = h; });
     }
     _emit() {
@@ -138,20 +146,19 @@
       ab.style.cssText = 'margin:0 0 14px;padding:12px;border:1px solid var(--primary-color,#03a9f4);border-radius:12px';
       const at = document.createElement('div');
       at.style.cssText = 'font-weight:700;margin-bottom:4px';
-      at.textContent = WD.editorText('Assistent');
+      at.textContent = 'Assistent';
       const ax = document.createElement('div');
       ax.style.cssText = 'font-size:.9em;opacity:.8;margin-bottom:8px';
-      ax.textContent = WD.editorText('Legt Räume anhand der Bereiche in Home Assistant an und ordnet alle Geräte mit Leistungssensor zu (Schalter und Energiezähler desselben Geräts werden mit übernommen). Danach kannst du alles anpassen.');
+      ax.textContent = 'Legt Räume anhand der Bereiche in Home Assistant an und ordnet alle Geräte mit Leistungssensor zu (Schalter und Energiezähler desselben Geräts werden mit übernommen). Danach kannst du alles anpassen.';
       ab.appendChild(at);
       ab.appendChild(ax);
-      ab.appendChild(this._btn(WD.editorText('Räume und Geräte aus Bereichen vorschlagen'), () => {
+      ab.appendChild(this._btn('Räume und Geräte aus Bereichen vorschlagen', () => {
         if (!this._hass) return;
         const sug = suggestRooms(this._hass);
-        if (!sug.length) { window.alert(WD.editorText('Es wurden keine Geräte mit Leistungssensor gefunden.')); return; }
+        if (!sug.length) { window.alert('Es wurden keine Geräte mit Leistungssensor gefunden.'); return; }
         const n = sug.reduce((a, r) => a + r.devices.length, 0);
         if (c.rooms.length) {
-          const question = WD.editorText('{n} Geräte in {r} Räumen gefunden. Bestehende Räume ersetzen?').replace('{n}', n).replace('{r}', sug.length) + '\n' + WD.editorText('OK = ersetzen, Abbrechen = anhängen');
-          if (window.confirm(question)) c.rooms = sug;
+          if (window.confirm(`${n} Geräte in ${sug.length} Räumen gefunden. Bestehende Räume ersetzen?\nOK = ersetzen, Abbrechen = anhängen`)) c.rooms = sug;
           else c.rooms = c.rooms.concat(sug);
         } else c.rooms = sug;
         this._emit();
@@ -170,7 +177,7 @@
       if (!customElements.get('ha-form')) {
         this._assist(w);
         const m = document.createElement('div');
-        m.textContent = WD.editorText('Das Formular konnte nicht geladen werden. Bitte die Seite neu laden (Strg + F5) oder die Karte im YAML-Editor bearbeiten.');
+        m.textContent = 'Das Formular konnte nicht geladen werden. Bitte die Seite neu laden (Strg + F5) oder die Karte im YAML-Editor bearbeiten.';
         w.appendChild(m);
         return;
       }
