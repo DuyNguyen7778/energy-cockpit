@@ -58,6 +58,8 @@ test('localizes editor storage steps and numbered storage fields', () => {
   assert.equal(WD.editorText('Batterie'), 'Bộ lưu trữ chính');
 
   assert.equal(WD.editorText('Werte und Titel'), 'Giá trị và tiêu đề');
+  assert.equal(WD.editorText('Flachdach'), 'Mái bằng');
+  assert.equal(WD.editorText('Temperatur'), 'Nhiệt độ');
   assert.equal(WD.editorText('Status: EIN, AUS oder Unbekannt'), 'Trạng thái: BẬT, TẮT hoặc Không xác định');
   assert.equal(WD.editorText('Speicher 4: Kapazität (kWh)'), 'Bộ lưu trữ 4: dung lượng (kWh)');
   assert.equal(WD.editorText('String 2: Leistung'), 'Chuỗi 2: Công suất');
