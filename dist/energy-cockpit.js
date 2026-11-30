@@ -14,7 +14,7 @@ const WD = (() => {
     const requested = forced || (typeof hass.language === 'string' && hass.language ? hass.language : 'de-DE');
     try { state.loc = Intl.getCanonicalLocales(requested)[0] || 'de-DE'; } catch (e) { state.loc = 'de-DE'; }
     const language = state.loc.split('-')[0].toLowerCase();
-    state.lang = ['de', 'en', 'nl', 'fr', 'fi'].includes(language) ? language : 'de';
+    state.lang = ['de', 'en', 'nl', 'fr', 'fi', 'vi'].includes(language) ? language : 'de';
     state.currency = (hass.config && hass.config.currency) || state.currency;
     const hl = hass.locale || {}, nav = (typeof navigator !== 'undefined' && navigator.language) || state.loc;
     state.nloc = hl.number_format === 'system' ? nav : NUMBER_LOCALES[hl.number_format] || state.loc;
