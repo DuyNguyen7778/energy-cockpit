@@ -62,7 +62,7 @@ test('localizes editor storage steps and numbered storage fields', () => {
   assert.equal(WD.editorText('Speicher 4: Kapazität (kWh)'), 'Bộ lưu trữ 4: dung lượng (kWh)');
   assert.equal(WD.editorText('String 2: Leistung'), 'Chuỗi 2: Công suất');
   assert.equal(WD.editorText('— Sensor wählen —'), '— Chọn cảm biến —');
-  assert.equal(WD.editorText('2 Geräte in 1 Räumen gefunden. Bestehende Räume ersetzen?\\nOK = ersetzen, Abbrechen = anhängen'), 'Tìm thấy 2 thiết bị trong 1 khu vực. Thay thế các khu vực hiện có?\\nOK = thay thế, Hủy = thêm vào');
+  assert.equal(WD.editorText('2 Geräte in 1 Räumen gefunden. Bestehende Räume ersetzen?\nOK = ersetzen, Abbrechen = anhängen'), 'Tìm thấy 2 thiết bị trong 1 khu vực. Thay thế các khu vực hiện có?\nOK = thay thế, Hủy = thêm vào');
 
   assert.equal(WD.editorText('Speicher'), 'Bộ lưu trữ 2–3');
   assert.equal(WD.editorText('Speicher 4/5'), 'Bộ lưu trữ 4–5');
