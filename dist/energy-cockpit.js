@@ -10467,5 +10467,22 @@ WD.addTranslations('vi', {
   'bat.selfuse': 'Điện tự dùng', 'bat.gridchg': 'Sạc từ điện lưới',
   'st.eta.d': 'dự kiến hoàn vốn vào khoảng <b>{yr}</b>',
   'bat.io.pv': 'Đầu vào mặt trời <b>{in}</b> · đầu ra <b>{out}</b>'
+,
+  'st.load.now': 'Đang tải:',
+  'st.load.update': 'Lần truy cập gần nhất, đang tải lại:',
+  'st.load.month': 'Giá trị theo tháng',
+  'st.load.day': 'Giá trị theo ngày',
+  'st.load.base': 'Phụ tải nền',
+  'st.load.today': 'Hôm nay',
+  'st.load.cc': 'Chi phí theo thiết bị tiêu thụ',
+  'st.load.prices': 'Giá điện theo giờ',
+  'st.load.co2': 'CO₂',
+  'st.load.hy': 'năm nay',
+  'st.load.hv': 'các năm trước',
+  'st.load.hc': 'Giá trị theo giờ trong năm',
+  'st.past.loading': 'Đang tải dữ liệu lịch sử…',
+  'st.load.done': 'Đã tải trong {s} giây, lâu nhất: {n} ({t} giây)',
+  'st.cc.gridchg': 'trong đó có phần sạc pin từ điện lưới',
+  'st.cc.nohist.p': 'Chỉ áp dụng cho hôm nay, tuần này, tháng hiện tại và năm hiện tại. Các tháng và năm trước không có dữ liệu tại đây'
 });
 
