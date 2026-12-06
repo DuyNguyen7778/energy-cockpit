@@ -1,7 +1,5 @@
 # Änderungsprotokoll
 
-# Änderungsprotokoll
-
 ## 0.49.22
 - **Fehler behoben, Geräte: Zeitraum „Jahr“ zeigte fast den ganzen Zählerstand ([#143](https://github.com/msucimaker3112/energy-cockpit/issues/143), Meldung von PV-Joe27):** Bei „Jahr“ fragt die Karte die Statistik ab 1. Januar in Tagesschritten ab. Home Assistant liefert für den ersten Abschnitt einer Abfrage nicht immer einen sauberen Startwert und gibt dann den ganzen Zählerstand als Änderung zurück. Bei Geräten mit langlaufendem Energiezähler stand deshalb statt dem Verbrauch seit 1. Januar fast der Zählerstand in der Karte, und „Dieses Jahr gemessen“ war entsprechend zu hoch. Die Karte beginnt die Abfrage jetzt früher und verwirft den unsicheren ersten Abschnitt. Heute, Woche und Monat sind unverändert.
 
