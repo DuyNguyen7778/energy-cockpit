@@ -1,5 +1,10 @@
 # Änderungsprotokoll
 
+# Änderungsprotokoll
+
+## 0.49.22
+- **Fehler behoben, Geräte: Zeitraum „Jahr“ zeigte fast den ganzen Zählerstand ([#143](https://github.com/msucimaker3112/energy-cockpit/issues/143), Meldung von PV-Joe27):** Bei „Jahr“ fragt die Karte die Statistik ab 1. Januar in Tagesschritten ab. Home Assistant liefert für den ersten Abschnitt einer Abfrage nicht immer einen sauberen Startwert und gibt dann den ganzen Zählerstand als Änderung zurück. Bei Geräten mit langlaufendem Energiezähler stand deshalb statt dem Verbrauch seit 1. Januar fast der Zählerstand in der Karte, und „Dieses Jahr gemessen“ war entsprechend zu hoch. Die Karte beginnt die Abfrage jetzt früher und verwirft den unsicheren ersten Abschnitt. Heute, Woche und Monat sind unverändert.
+
 ## 0.49.4
 - **Fehler behoben, Energiefluss am Handy (Meldung von HAGr6, [#119](https://github.com/msucimaker3112/energy-cockpit/issues/119)):** Beim Einpassen auf die Bildschirmhöhe (`fit_screen`) wurden die Kacheln der Verbraucher zu viert nebeneinander gequetscht und kaum lesbar. Muss die Karte dafür am Handy unter 80 % schrumpfen, bleibt sie jetzt in voller Größe und lässt sich scrollen.
 - **Statistik, CO₂-Kachel (Wunsch von PV-Joe, [#95](https://github.com/msucimaker3112/energy-cockpit/issues/95)):** „kg“ und „%“ in der Farbe des Werts. Das „?“ nennt die Integration Electricity Maps mit Link zur Anleitung, ebenso der Einrichtungsassistent.
