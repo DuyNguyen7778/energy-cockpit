@@ -134,7 +134,7 @@
     _btn(label, onClick, danger) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.textContent = WD.editorText(label);
+      b.textContent = label;
       b.style.cssText = 'cursor:pointer;margin:4px 6px 4px 0;padding:6px 12px;border-radius:8px;border:1px solid var(--divider-color,#555);background:' + (danger ? 'rgba(244,67,54,.12)' : 'var(--secondary-background-color,#222)') + ';color:var(--primary-text-color,#fff);font:inherit';
       b.addEventListener('click', onClick);
       return b;
@@ -146,19 +146,19 @@
       ab.style.cssText = 'margin:0 0 14px;padding:12px;border:1px solid var(--primary-color,#03a9f4);border-radius:12px';
       const at = document.createElement('div');
       at.style.cssText = 'font-weight:700;margin-bottom:4px';
-      at.textContent = WD.editorText('Assistent');
+      at.textContent = 'Assistent';
       const ax = document.createElement('div');
       ax.style.cssText = 'font-size:.9em;opacity:.8;margin-bottom:8px';
-      ax.textContent = WD.editorText('Legt Räume anhand der Bereiche in Home Assistant an und ordnet alle Geräte mit Leistungssensor zu (Schalter und Energiezähler desselben Geräts werden mit übernommen). Danach kannst du alles anpassen.');
+      ax.textContent = 'Legt Räume anhand der Bereiche in Home Assistant an und ordnet alle Geräte mit Leistungssensor zu (Schalter und Energiezähler desselben Geräts werden mit übernommen). Danach kannst du alles anpassen.';
       ab.appendChild(at);
       ab.appendChild(ax);
       ab.appendChild(this._btn('Räume und Geräte aus Bereichen vorschlagen', () => {
         if (!this._hass) return;
         const sug = suggestRooms(this._hass);
-        if (!sug.length) { window.alert(WD.editorText('Es wurden keine Geräte mit Leistungssensor gefunden.')); return; }
+        if (!sug.length) { window.alert('Es wurden keine Geräte mit Leistungssensor gefunden.'); return; }
         const n = sug.reduce((a, r) => a + r.devices.length, 0);
         if (c.rooms.length) {
-          if (window.confirm(WD.editorText(`${n} Geräte in ${sug.length} Räumen gefunden. Bestehende Räume ersetzen?\nOK = ersetzen, Abbrechen = anhängen`))) c.rooms = sug;
+          if (window.confirm(`${n} Geräte in ${sug.length} Räumen gefunden. Bestehende Räume ersetzen?\nOK = ersetzen, Abbrechen = anhängen`)) c.rooms = sug;
           else c.rooms = c.rooms.concat(sug);
         } else c.rooms = sug;
         this._emit();
@@ -177,7 +177,7 @@
       if (!customElements.get('ha-form')) {
         this._assist(w);
         const m = document.createElement('div');
-        m.textContent = WD.editorText('Das Formular konnte nicht geladen werden. Bitte die Seite neu laden (Strg + F5) oder die Karte im YAML-Editor bearbeiten.');
+        m.textContent = 'Das Formular konnte nicht geladen werden. Bitte die Seite neu laden (Strg + F5) oder die Karte im YAML-Editor bearbeiten.';
         w.appendChild(m);
         return;
       }
